@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2b57">
+  <title>Προσωπικά στοιχεία — Digital Wallet</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/profile.css">
+  <script defer src="assets/profile.js"></script>
+</head>
+<body>
+<div class="relative flex min-h-screen justify-center bg-shell">
+  <div class="relative flex min-h-screen w-full max-w-[420px] flex-col bg-shell">
+    <header class="relative flex items-center justify-center px-4 pb-4 pt-[max(32px,env(safe-area-inset-top))]">
+      <a aria-label="Πίσω" href="settings.html" class="absolute left-5 text-shell-foreground">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left h-7 w-7" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+      </a>
+      <h1 class="text-[20px] text-shell-foreground">Προσωπικά στοιχεία</h1>
+    </header>
+    <main class="flex flex-1 flex-col px-4 pb-12">
+      <p id="device-hint" class="profile-device-hint" aria-live="polite"></p>
+      <form id="personal-form" class="profile-form">
+        <div class="profile-photo-block flex flex-col items-center rounded-xl bg-tile">
+          <div id="photo-preview" data-profile="photo" class="profile-photo-preview overflow-hidden rounded-xl bg-face shadow-portrait ring-1 ring-black/5">
+            <svg viewBox="0 0 86 112" class="h-full w-full" aria-hidden="true">
+              <rect width="86" height="112" fill="oklch(0.93 0.004 250)"></rect>
+              <circle cx="43" cy="41" r="19" fill="oklch(0.78 0.008 250)"></circle>
+              <path d="M8 112c0-19.5 15.7-33 35-33s35 13.5 35 33z" fill="oklch(0.78 0.008 250)"></path>
+            </svg>
+          </div>
+          <label class="profile-photo-btn">
+            Αλλαγή φωτογραφίας
+            <input id="photo-file" type="file" accept="image/*">
+          </label>
+          <input type="hidden" name="photo" value="">
+        </div>
+
+        <div class="field mt-6">
+          <label for="givenNameEl">Όνομα (Ελληνικά)</label>
+          <input id="givenNameEl" name="givenNameEl" type="text" autocomplete="given-name">
+        </div>
+        <div class="field">
+          <label for="surnameEl">Επώνυμο (Ελληνικά)</label>
+          <input id="surnameEl" name="surnameEl" type="text" autocomplete="family-name">
+        </div>
+        <div class="field">
+          <label for="givenNameEn">Given name</label>
+          <input id="givenNameEn" name="givenNameEn" type="text">
+        </div>
+        <div class="field">
+          <label for="surnameEn">Surname</label>
+          <input id="surnameEn" name="surnameEn" type="text">
+        </div>
+        <div class="field">
+          <label for="fatherEl">Όνομα πατέρα (Ελληνικά)</label>
+          <input id="fatherEl" name="fatherEl" type="text">
+        </div>
+        <div class="field">
+          <label for="fatherEn">Father's name</label>
+          <input id="fatherEn" name="fatherEn" type="text">
+        </div>
+        <div class="field">
+          <label for="motherEl">Όνομα μητέρας (Ελληνικά)</label>
+          <input id="motherEl" name="motherEl" type="text">
+        </div>
+        <div class="field">
+          <label for="motherEn">Mother's name</label>
+          <input id="motherEn" name="motherEn" type="text">
+        </div>
+        <div class="field">
+          <label for="dob">Ημερομηνία γέννησης</label>
+          <input id="dob" name="dob" type="text" placeholder="ΗΗ/ΜΜ/ΕΕΕΕ">
+        </div>
+        <div class="field">
+          <label for="birthplace">Τόπος γέννησης</label>
+          <input id="birthplace" name="birthplace" type="text">
+        </div>
+        <div class="field">
+          <label for="authority">Αρχή έκδοσης</label>
+          <input id="authority" name="authority" type="text">
+        </div>
+        <div class="field">
+          <label for="docNumber">Αριθμός δελτίου</label>
+          <input id="docNumber" name="docNumber" type="text">
+        </div>
+        <div class="field">
+          <label for="issued">Ημερομηνία έκδοσης</label>
+          <input id="issued" name="issued" type="text" placeholder="ΗΗ/ΜΜ/ΕΕΕΕ">
+        </div>
+        <div class="field">
+          <label for="documentCode">Κωδικός εγγράφου</label>
+          <input id="documentCode" name="documentCode" type="text">
+        </div>
+        <div class="field">
+          <label for="profileSubtitle">Υπότιτλος προφίλ</label>
+          <input id="profileSubtitle" name="profileSubtitle" type="text">
+        </div>
+
+        <button type="submit" class="profile-save">Αποθήκευση</button>
+        <p id="save-flash" class="profile-flash" aria-live="polite"></p>
+      </form>
+    </main>
+  </div>
+</div>
+</body>
+</html>
